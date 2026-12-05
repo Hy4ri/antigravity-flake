@@ -1,11 +1,11 @@
 {
   "cli": {
-    "version": "1.5.24-5270640559783936",
+    "version": "1.5.25-4542227695927296",
     "hashes": {
-      "x86_64-linux": "03jjw4gkzkrill40f2440c0nkx6pdz0q32pzlzjfq3l8gvnwkfv5",
-      "aarch64-linux": "0dia9yk2bicj0mgpr9kxwh8z0gcad00q6x27xp4826w4k2pq88zm",
-      "x86_64-darwin": "1l3pw56k7x1b0q83s2bggvdbm8n813a2ip6k83i39bkhmzb19rha",
-      "aarch64-darwin": "1axh2ha784p72wki7ya53lq8nphhkhd02vwxph5gnf47i37yzf50"
+      "x86_64-linux": "043j45ffqj2cmcvakpqwv1mrqkhsj9fslb1mzzfi97lway5h4ihv",
+      "aarch64-linux": "05cizcxv0c7srnmvm3nag9cr530kb26cnzjnc8yndlfqf9c29cmh",
+      "x86_64-darwin": "10j7zsaxmsm7b88z0ki6ka8x44lnfsslffyycbqr0mqd3b26aaxx",
+      "aarch64-darwin": "1iq8yjrmq8irjlzqi9fyzqmzarcrv2sf30k388zdv97xqparkvg9"
     }
   },
   "hub": {
@@ -18,12 +18,12 @@
     }
   },
   "ide": {
-    "version": "2.9.0-4671306730438656",
+    "version": "2.10.0-5643617398816768",
     "hashes": {
-      "x86_64-linux": "08vb4y70k5wzxfbkad22g6ay06la65f9m0pyzacgydcfapr3s6gh",
-      "aarch64-linux": "02nyc9cqfswxfzmbf645shkk8928pbckgknss3wldnxwwlqnx4is",
-      "x86_64-darwin": "1rbd6n84zxixn1m122iz7b6xr541xgb6bj8l9mh53jgiq7ibg39s",
-      "aarch64-darwin": "0bg1pf3wgq8lhsd3mznn4prl3hnyr7xk407ja2ljminjfrwrzfqf"
+      "x86_64-linux": "17fh4k42zvb7m4chb0hwkpmk2l3xwpfv89b830cplbil58v60pgr",
+      "aarch64-linux": "18v6c2h4hvz5vq7vi2j2c6yiv36vl6vz0dh8dl9438vqw5p2wl3q",
+      "x86_64-darwin": "10j8z29ispjkfz9zs760n03kpkn4aqncmyvsgdj0rvzra2lx6wgr",
+      "aarch64-darwin": "0cnqgkc0mh1d6kmcdzjs30fd9512lqba7ap2zx75bb26mdz70zan"
     }
   },
   "sdk": {
