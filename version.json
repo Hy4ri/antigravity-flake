@@ -1,20 +1,20 @@
 {
   "cli": {
-    "version": "1.5.32-6473668667244544",
+    "version": "1.6.0-6289397793030144",
     "hashes": {
-      "x86_64-linux": "0nssngzlc95d8c1hayg8jb4aqp71fliw02ilszak3pg0958bwzp2",
-      "aarch64-linux": "0cps2x426dmpd5hvsq1xagrqzjbar061255pfahlg3mmfcvmsr41",
-      "x86_64-darwin": "14mr7m3zv78l9yfli0jqnhya1lk0pjmm2kbnlckvklj400fzx3vq",
-      "aarch64-darwin": "10lwd4rkplpa15rpfgjlmrlfagayj9w941yjbsghm2a0xyh66pb3"
+      "x86_64-linux": "1imlp1ywv2ikdyn9i5xl78lz4gks1h43zvfjvb19ril4s9rgk1zs",
+      "aarch64-linux": "1s2a7dmfsvd099cpcby9kawaibld23c1q1jm2i4czb6nwi3wlf5n",
+      "x86_64-darwin": "05br2yjin4dk3698zhyicz1nhnknc15xfz4wv91xzv9kxs4miv28",
+      "aarch64-darwin": "1c7apl0m35xd15d59xx2wwyrg54rr4v0aq9q86n580x7h0x6fc2q"
     }
   },
   "hub": {
-    "version": "2.41.1-6030960702128128",
+    "version": "2.41.2-6477684595884032",
     "hashes": {
-      "x86_64-linux": "0f98ra8na3di71sxmw90iid50m63jb5ksbp5kkhnqg3kqvzl1fnr",
-      "aarch64-linux": "00yfi61gp2i20kw5wvb76zzjwinylbkc1vvsnp227cva4mgdlzgy",
-      "x86_64-darwin": "1c164g5ypqsg23gjnvb5jrxk4pfcj7ajnb75gxfhawi5f68jqjly",
-      "aarch64-darwin": "1snk77ra5y7l576db57ba12hdn0jvlq988s3khfxflxh1567da94"
+      "x86_64-linux": "13nxflfi3lc7zpbvisipl1vlpj8z6mkc8p1hxngsx6kqfm4hd4mw",
+      "aarch64-linux": "0c8dxa0y6dngy8i96g266pzmxwwa3rww2h58qv9sphnz4ssfnlb4",
+      "x86_64-darwin": "1kq2xkard6z3znycmix8l4wm3xgb7gc3ks1lkx1xw11hybd3biqq",
+      "aarch64-darwin": "1r1a70wmf2cn17ks1z5xs30aqlcc83ifdxp5cxjq4zm0vbvnwdb0"
     }
   },
   "ide": {
