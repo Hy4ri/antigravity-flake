@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
+  imagemagick,
   makeWrapper,
   undmg,
   # Electron dynamic linking dependencies for Linux
@@ -143,6 +144,7 @@ stdenv.mkDerivation {
     undmg
   ] else [
     autoPatchelfHook
+    imagemagick
     makeWrapper
   ];
 
@@ -173,6 +175,14 @@ stdenv.mkDerivation {
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
       --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
       --add-flags "--password-store=basic"
+
+    # Desktop Icon
+    icon_src="$out/opt/antigravity/resources/app/resources/linux/code.png"
+    if [ -f "$icon_src" ]; then
+      mkdir -p "$out/share/icons/hicolor/512x512/apps" "$out/share/icons/hicolor/256x256/apps"
+      magick "$icon_src" -resize 512x512 "$out/share/icons/hicolor/512x512/apps/antigravity-ide.png"
+      magick "$icon_src" -resize 256x256 "$out/share/icons/hicolor/256x256/apps/antigravity-ide.png"
+    fi
 
     # Desktop Launcher
     mkdir -p $out/share/applications
