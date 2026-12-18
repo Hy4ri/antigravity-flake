@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
+  icoutils,
   makeWrapper,
   undmg,
   # Electron dynamic linking dependencies for Linux
@@ -142,6 +143,7 @@ stdenv.mkDerivation {
     undmg
   ] else [
     autoPatchelfHook
+    icoutils
     makeWrapper
     wrapGAppsHook3
   ];
@@ -173,6 +175,13 @@ stdenv.mkDerivation {
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
       --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
       --add-flags "--password-store=basic"
+
+    # Desktop Icon
+    icon_src="$out/opt/antigravity/resources/app.asar.unpacked/icon.ico"
+    if [ -f "$icon_src" ]; then
+      mkdir -p "$out/share/icons/hicolor/256x256/apps"
+      icotool -x -w 256 -h 256 -o "$out/share/icons/hicolor/256x256/apps/antigravity.png" "$icon_src"
+    fi
 
     # Desktop Launcher
     mkdir -p $out/share/applications
