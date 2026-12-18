@@ -9,12 +9,12 @@
     }
   },
   "hub": {
-    "version": "2.41.2-6477684595884032",
+    "version": "2.42.0-6194469217894400",
     "hashes": {
-      "x86_64-linux": "13nxflfi3lc7zpbvisipl1vlpj8z6mkc8p1hxngsx6kqfm4hd4mw",
-      "aarch64-linux": "0c8dxa0y6dngy8i96g266pzmxwwa3rww2h58qv9sphnz4ssfnlb4",
-      "x86_64-darwin": "1kq2xkard6z3znycmix8l4wm3xgb7gc3ks1lkx1xw11hybd3biqq",
-      "aarch64-darwin": "1r1a70wmf2cn17ks1z5xs30aqlcc83ifdxp5cxjq4zm0vbvnwdb0"
+      "x86_64-linux": "1cl7i6zpr0nj0vn0alypimpqimk2bgr187nqvn20aqpmp9jn6rrx",
+      "aarch64-linux": "0xciv14xan28zs1fy3fpwc9ms5yr196rdw40y1fmpidfpnxhh4hc",
+      "x86_64-darwin": "1b9phgci394s5x1ccc24aqnlijzp6vf30qikvav548vfl9vbmrpw",
+      "aarch64-darwin": "0n0z3xqcgqv9ch8rfiq8x3xi4wh04sk4w77ylxi6mz3lfl1834xh"
     }
   },
   "ide": {
