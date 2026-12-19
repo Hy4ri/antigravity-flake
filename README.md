@@ -14,7 +14,7 @@ The flake is updated automatically every day.
 | Package | What it is | Command |
 |---|---|---|
 | `antigravity-cli` (default) | Command-line tool | `agy` |
-| `antigravity` | Desktop Hub | `antigravity` |
+| `antigravity` | Desktop Hub | `antigravity-app` |
 | `antigravity-ide` | Desktop IDE | `antigravity-ide` |
 | `antigravity-fhs` | Desktop IDE in an FHS environment, so extensions with their own binaries work without Nix patches. Linux only. | `antigravity-ide` |
 | `antigravity-sdk` | Python SDK, with its bundled binaries patched for Nix | Python library |
