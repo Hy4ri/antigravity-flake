@@ -171,7 +171,7 @@ stdenv.mkDerivation {
 
     # Make CLI symlink/wrapper
     mkdir -p $out/bin
-    makeWrapper "$out/opt/antigravity/antigravity" "$out/bin/antigravity" \
+    makeWrapper "$out/opt/antigravity/antigravity-app" "$out/bin/antigravity-app" \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
       --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
       --add-flags "--password-store=basic"
@@ -185,12 +185,13 @@ stdenv.mkDerivation {
 
     # Desktop Launcher
     mkdir -p $out/share/applications
-    cat > "$out/share/applications/antigravity.desktop" << EOF
+    cat > "$out/share/applications/antigravity-app.desktop" << EOF
 [Desktop Entry]
 Name=Antigravity
-Exec=$out/bin/antigravity %u
+Exec=$out/bin/antigravity-app %u
 Icon=antigravity
 Type=Application
+StartupWMClass=Antigravity
 Categories=Development;
 Comment=Google Antigravity Desktop Hub
 MimeType=x-scheme-handler/antigravity;
@@ -204,7 +205,7 @@ EOF
     homepage = "https://antigravity.google";
     license = lib.licenses.unfree;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    mainProgram = "antigravity";
+    mainProgram = "antigravity-app";
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
