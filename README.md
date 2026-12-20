@@ -129,6 +129,24 @@ devShells.x86_64-linux.default = pkgs.mkShell {
 
 With the overlay, `antigravity-sdk` is also in the Python package set, so `pkgs.python3.withPackages (ps: [ ps.antigravity-sdk ])` works too.
 
+## Linux Terminal Sandbox on NixOS / Nix
+
+On Linux, Antigravity's built-in terminal sandbox (`sbox`) creates a mount namespace with standard FHS directories, your workspace folders, and paths allowed by `read_file(...)` / `write_file(...)` permission rules. It does not mount `/nix` or NixOS profile directories by default, so `autoPatchelfHook`-patched binaries fail without those rules:
+
+- `sbox: exec /proc/self/exe: no such file or directory`
+- `sbox: installing certificate: localcert: no CA bundle found`
+- `remote error: run bash: exec: "bash": executable file not found in $PATH.`
+
+On Linux, both `agy` and `antigravity-app` run a small helper (`antigravity-nix-sandbox-setup`) at launch that appends missing read-only `read_file(...)` rules for existing Nix paths (`/nix/store`, `/nix/var/nix/profiles`, `/run/current-system`, `/etc/static`, `/etc/profiles`, `~/.nix-profile`, and `${XDG_STATE_HOME:-~/.local/state}/nix/profiles`) to:
+
+- `~/.gemini/antigravity-cli/settings.json` (`permissions.allow`) for `agy`
+- `~/.gemini/config/config.json` (`userSettings.globalPermissionGrants.allow`) for `antigravity-app`
+
+Existing settings and rules are preserved. If a target file is invalid JSON, read-only, or a symlink into the Nix store (for example, managed by Home Manager), the launcher leaves it untouched and prints a warning to stderr listing the missing rules.
+
+- Set `ANTIGRAVITY_SKIP_SANDBOX_SETUP=1` to disable automatic rule injection.
+- If you also want `nix` CLI builds inside the sandbox, replace `read_file(/nix/store)` and `read_file(/nix/var/nix/profiles)` with `read_file(/nix)` (which additionally exposes `/nix/var/nix/daemon-socket/socket`). The helper recognizes `read_file(/nix)` as already covering those subpaths and will not add redundant entries.
+
 ## Updates
 
 A GitHub Action checks for new releases every day, tests the build, and commits the new versions. To get them, update your lock file:
