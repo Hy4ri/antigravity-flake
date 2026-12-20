@@ -152,6 +152,22 @@ stdenv.mkDerivation {
 
   dontWrapGApps = !isDarwin;
 
+  runtimeDependencies = lib.optionals (!isDarwin) (
+    map lib.getLib [
+      libnotify
+      libpulseaudio
+      libsecret
+      systemd
+      wayland
+      vulkan-loader
+    ]
+  );
+
+  appendRunpaths = lib.optionals (!isDarwin) [
+    "${lib.getLib libGL}/lib"
+    "${lib.getLib vulkan-loader}/lib"
+  ];
+
   buildInputs = lib.optionals (!isDarwin) runtimeLibs;
 
   sourceRoot = if isDarwin then "." else null;
@@ -201,9 +217,9 @@ EOF
     mkdir -p $out/bin
     makeShellWrapper "$out/opt/antigravity/antigravity-app" "$out/bin/antigravity-app" \
       "''${gappsWrapperArgs[@]}" \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
       --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
       --add-flags "--password-store=basic" \
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
       --run "${nixSandboxSetup}/bin/antigravity-nix-sandbox-setup hub"
   '';
 
