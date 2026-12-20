@@ -3,7 +3,8 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
-  makeWrapper,
+  makeShellWrapper,
+  callPackage,
 }:
 
 let
@@ -11,6 +12,7 @@ let
   version = cliData.version;
   system = stdenv.hostPlatform.system;
   isDarwin = stdenv.hostPlatform.isDarwin;
+  nixSandboxSetup = callPackage ./nix-sandbox-setup.nix {};
 
   # Platform-specific naming and hashes
   platformAttrs = {
@@ -52,7 +54,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = lib.optionals (!isDarwin) [
     autoPatchelfHook
   ] ++ [
-    makeWrapper
+    makeShellWrapper
   ];
 
   unpackPhase = ''
@@ -65,8 +67,9 @@ stdenv.mkDerivation {
     runHook preInstall
     mkdir -p $out/bin
     install -Dm755 antigravity $out/bin/.agy-wrapped
-    makeWrapper $out/bin/.agy-wrapped $out/bin/agy \
-      --set SSH_CONNECTION "127.0.0.1 12345 127.0.0.1 22"
+    makeShellWrapper $out/bin/.agy-wrapped $out/bin/agy \
+      --set SSH_CONNECTION "127.0.0.1 12345 127.0.0.1 22"${lib.optionalString (!isDarwin) '' \
+      --run "${nixSandboxSetup}/bin/antigravity-nix-sandbox-setup cli"''}
     runHook postInstall
   '';
 

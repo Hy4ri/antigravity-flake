@@ -4,7 +4,8 @@
   fetchurl,
   autoPatchelfHook,
   icoutils,
-  makeWrapper,
+  makeShellWrapper,
+  callPackage,
   undmg,
   # Electron dynamic linking dependencies for Linux
   alsa-lib,
@@ -55,6 +56,7 @@ let
   version = hubData.version;
   system = stdenv.hostPlatform.system;
   isDarwin = stdenv.hostPlatform.isDarwin;
+  nixSandboxSetup = callPackage ./nix-sandbox-setup.nix {};
 
   platformAttrs = {
     x86_64-linux = {
@@ -144,9 +146,11 @@ stdenv.mkDerivation {
   ] else [
     autoPatchelfHook
     icoutils
-    makeWrapper
+    makeShellWrapper
     wrapGAppsHook3
   ];
+
+  dontWrapGApps = !isDarwin;
 
   buildInputs = lib.optionals (!isDarwin) runtimeLibs;
 
@@ -168,13 +172,6 @@ stdenv.mkDerivation {
 
     mkdir -p "$out/opt/antigravity"
     cp -r "${attrs.extractDir}"/* "$out/opt/antigravity/"
-
-    # Make CLI symlink/wrapper
-    mkdir -p $out/bin
-    makeWrapper "$out/opt/antigravity/antigravity-app" "$out/bin/antigravity-app" \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
-      --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
-      --add-flags "--password-store=basic"
 
     # Desktop Icon
     icon_src="$out/opt/antigravity/resources/app.asar.unpacked/icon.ico"
@@ -198,6 +195,16 @@ MimeType=x-scheme-handler/antigravity;
 EOF
 
     runHook postInstall
+  '';
+
+  postFixup = lib.optionalString (!isDarwin) ''
+    mkdir -p $out/bin
+    makeShellWrapper "$out/opt/antigravity/antigravity-app" "$out/bin/antigravity-app" \
+      "''${gappsWrapperArgs[@]}" \
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
+      --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
+      --add-flags "--password-store=basic" \
+      --run "${nixSandboxSetup}/bin/antigravity-nix-sandbox-setup hub"
   '';
 
   meta = {
