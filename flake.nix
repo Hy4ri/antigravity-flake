@@ -23,104 +23,10 @@
         inherit system;
         config.allowUnfree = true;
       });
-  in {
-    packages = forAllSystems (system: let
-      pkgs = nixpkgsFor.${system};
-      isLinux = pkgs.stdenv.hostPlatform.isLinux;
-      antigravity-ide = pkgs.callPackage ./ide.nix {};
-      antigravity-fhs = if isLinux then pkgs.buildFHSEnv {
-        name = "antigravity-ide";
-        targetPkgs = pkgs: with pkgs; [
-          glibc
-          stdenv.cc.cc
-          zlib
-          openssl
-          curl
-          icu
-          libunwind
-          libuuid
-          lttng-ust
-          krb5
 
-          glib
-          nspr
-          nss
-          dbus
-          at-spi2-atk
-          expat
-          libxkbcommon
-          libx11
-          libxcomposite
-          libxdamage
-          libxcb
-          libxext
-          libxfixes
-          libxrandr
-          cairo
-          pango
-          alsa-lib
-          libgbm
-          udev
-        ];
-
-        extraBwrapArgs = [
-          "--bind-try /etc/nixos/ /etc/nixos/"
-          "--ro-bind-try /etc/xdg/ /etc/xdg/"
-        ];
-
-        extraInstallCommands = ''
-          ln -s "${antigravity-ide}/share" "$out/"
-        '';
-
-        runScript = "${antigravity-ide}/bin/antigravity-ide";
-
-        dieWithParent = false;
-
-        meta = antigravity-ide.meta // {
-          description = "Wrapped variant of antigravity-ide which launches in a FHS compatible environment, should allow for easy usage of extensions without nix-specific modifications";
-        };
-      } else null;
-    in {
-      antigravity-cli = pkgs.callPackage ./cli.nix {};
-      antigravity = pkgs.callPackage ./hub.nix {};
-      inherit antigravity-ide;
-      antigravity-sdk = pkgs.python3Packages.callPackage ./sdk.nix {};
-      default = self.packages.${system}.antigravity-cli;
-    } // (if isLinux then { inherit antigravity-fhs; } else {}));
-
-    devShells = forAllSystems (system: let
-      pkgs = nixpkgsFor.${system};
-    in {
-      default = pkgs.mkShell {
-        packages = with pkgs; [
-          curl
-          coreutils
-          nix
-          jq
-        ];
-        shellHook = ''
-          echo "=== Google Antigravity Development Shell ==="
-          echo "Available tools:"
-          echo "  - ./update-version.sh: Update Antigravity packages and compute Nix hashes"
-        '';
-      };
-    });
-
-    overlays = {
-      antigravity-cli = final: prev: {
-        antigravity-cli = final.callPackage ./cli.nix {};
-      };
-
-      antigravity = final: prev: {
-        antigravity = final.callPackage ./hub.nix {};
-      };
-
-      antigravity-ide = final: prev: {
-        antigravity-ide = final.callPackage ./ide.nix {};
-      };
-
-      antigravity-fhs = final: prev: {
-        antigravity-fhs = if prev.stdenv.hostPlatform.isLinux then final.buildFHSEnv {
+    mkAntigravityFhs = pkgs: antigravity-ide:
+      if pkgs.stdenv.hostPlatform.isLinux then
+        pkgs.buildFHSEnv {
           name = "antigravity-ide";
           targetPkgs = pkgs: with pkgs; [
             glibc
@@ -161,17 +67,66 @@
           ];
 
           extraInstallCommands = ''
-            ln -s "${final.antigravity-ide}/share" "$out/"
+            ln -s "${antigravity-ide}/share" "$out/"
           '';
 
-          runScript = "${final.antigravity-ide}/bin/antigravity-ide";
+          runScript = "${antigravity-ide}/bin/antigravity-ide";
 
           dieWithParent = false;
 
-          meta = final.antigravity-ide.meta // {
+          meta = antigravity-ide.meta // {
             description = "Wrapped variant of antigravity-ide which launches in a FHS compatible environment, should allow for easy usage of extensions without nix-specific modifications";
           };
-        } else null;
+        }
+      else
+        null;
+  in {
+    packages = forAllSystems (system: let
+      pkgs = nixpkgsFor.${system};
+      isLinux = pkgs.stdenv.hostPlatform.isLinux;
+      antigravity-ide = pkgs.callPackage ./ide.nix {};
+      antigravity-fhs = mkAntigravityFhs pkgs antigravity-ide;
+    in {
+      antigravity-cli = pkgs.callPackage ./cli.nix {};
+      antigravity = pkgs.callPackage ./hub.nix {};
+      inherit antigravity-ide;
+      antigravity-sdk = pkgs.python3Packages.callPackage ./sdk.nix {};
+      default = self.packages.${system}.antigravity-cli;
+    } // (if isLinux then { inherit antigravity-fhs; } else {}));
+
+    devShells = forAllSystems (system: let
+      pkgs = nixpkgsFor.${system};
+    in {
+      default = pkgs.mkShell {
+        packages = with pkgs; [
+          curl
+          coreutils
+          nix
+          jq
+        ];
+        shellHook = ''
+          echo "=== Google Antigravity Development Shell ==="
+          echo "Available tools:"
+          echo "  - ./update-version.sh: Update Antigravity packages and compute Nix hashes"
+        '';
+      };
+    });
+
+    overlays = {
+      antigravity-cli = final: prev: {
+        antigravity-cli = final.callPackage ./cli.nix {};
+      };
+
+      antigravity = final: prev: {
+        antigravity = final.callPackage ./hub.nix {};
+      };
+
+      antigravity-ide = final: prev: {
+        antigravity-ide = final.callPackage ./ide.nix {};
+      };
+
+      antigravity-fhs = final: prev: {
+        antigravity-fhs = mkAntigravityFhs final final.antigravity-ide;
       };
 
       antigravity-sdk = final: prev: {
