@@ -39,7 +39,7 @@ let
 in
 
 buildPythonPackage rec {
-  pname = "antigravity-sdk";
+  pname = "google-antigravity";
   inherit version;
   format = "wheel";
   dontCheckRuntimeDeps = true;
