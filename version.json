@@ -1,11 +1,11 @@
 {
   "cli": {
-    "version": "1.6.4-4620199824064512",
+    "version": "1.6.5-6320729260687360",
     "hashes": {
-      "x86_64-linux": "1w3z876kcdhhb84ap6zf6f9az97qmv13242a8yzm16nqzf84q0v7",
-      "aarch64-linux": "0r0m6s9i4w9c8kp5d8q9vinlglryp81a5vpcq58bjfzinjrf3bgf",
-      "x86_64-darwin": "1mzm9q1zm4sj1c8ffymj8745mzbci6qsy0c166hwriyn836f0acl",
-      "aarch64-darwin": "1n2sz8k722mpdahvnzl5gkz12994bf8lrc0lh7x243cgpmw2vyry"
+      "x86_64-linux": "02qksp1cg0q27axk7ihn019wl7hk5qxh6k21lg86p3hlwchik3rh",
+      "aarch64-linux": "0xxxbavbi2bgcz2npypiff8r80na3mic5hl1kvxad95374cgds6n",
+      "x86_64-darwin": "0icab0p96kjla3kshymackjiigjznaci9ap33rx409l13il88a81",
+      "aarch64-darwin": "07jk3kbm059rcpfpy2ji2dkcjgns9q9zz8czn3706agj98ss82zr"
     }
   },
   "hub": {
